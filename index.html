@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Новогодние карточки</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        min-height: 100vh;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        margin-top: 20px;
+        font-size: 32px;
+        text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .buttons {
+        margin: 30px auto;
+        max-width: 900px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    button {
+        padding: 10px 16px;
+        border-radius: 20px;
+        border: none;
+        background: rgba(255,255,255,0.15);
+        color: white;
+        cursor: pointer;
+        backdrop-filter: blur(5px);
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+    button:hover {
+        background: rgba(255,255,255,0.3);
+        transform: scale(1.05);
+    }
+
+    .card {
+        margin: 40px auto;
+        width: 340px;
+        min-height: 180px;
+        background: rgba(255,255,255,0.15);
+        border-radius: 25px;
+        padding: 25px;
+        box-shadow: 0 0 25px rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        display: none;
+        animation: fadeIn 0.6s ease;
+    }
+
+    .name {
+        font-size: 22px;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    .text {
+        font-size: 18px;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(white 1px, transparent 1px);
+        background-size: 50px 50px;
+        animation: snow 10s linear infinite;
+        opacity: 0.2;
+    }
+
+    @keyframes snow {
+        from { background-position: 0 0; }
+        to { background-position: 0 100vh; }
+    }
+
+    footer {
+        margin-bottom: 20px;
+        opacity: 0.6;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="snow"></div>
+
+<h1>🎁 Новогодние карточки</h1>
+
+<div class="buttons">
+    <button onclick="show('Алихан А','Книга')">Алихан А</button>
+    <button onclick="show('Султан','Персонаж из игры')">Султан</button>
+    <button onclick="show('Алихан К','музыкальный инструмент')">Алихан К</button>
+    <button onclick="show('Мухаммад','хоть что')">Мухаммад</button>
+    <button onclick="show('Демирель','таблетки')">Демирель</button>
+    <button onclick="show('Амир Ш','что нибудь креативное')">Амир Ш</button>
+    <button onclick="show('Дамир','связано с любимым спортом Дамира')">Дамир</button>
+    <button onclick="show('Шахмардан','крыса никогда и не была живой')">Шахмардан</button>
+    <button onclick="show('Томирис','не золотое яблоко')">Томирис</button>
+    <button onclick="show('Дайана','хоть что но не золотое яблоко')">Дайана</button>
+    <button onclick="show('Маргулан','связано с клубом Англии')">Маргулан</button>
+    <button onclick="show('Ислам','энергия и на вечер и на ночь')">Ислам</button>
+    <button onclick="show('Айдын','спортивная атрибутика')">Айдын</button>
+    <button onclick="show('Амир Д','Чёрный круг да ещё и с музыкой')">Амир Д</button>
+    <button onclick="show('Аяжан','Made in KZ')">Аяжан</button>
+    <button onclick="show('Амирхан','спортивная атрибутика с номером 14')">Амирхан</button>
+    <button onclick="show('Роллан','что то нормальное')">Роллан</button>
+    <button onclick="show('Алихан Г','хоть что')">Алихан Г</button>
+    <button onclick="show('Арсен','его краш(либо хоть что)')">Арсен</button>
+</div>
+
+<div id="card" class="card">
+    <div class="name" id="cardName"></div>
+    <div class="text" id="cardText"></div>
+</div>
+
+<footer>❄ С Новым годом ❄</footer>
+
+<script>
+function show(name, text) {
+    document.getElementById('cardName').innerText = name;
+    document.getElementById('cardText').innerText = text;
+    document.getElementById('card').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
